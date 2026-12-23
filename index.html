@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Winter Zhiguli</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loading">ЗАГРУЗКА ЗИМНЕГО МАРШРУТА...</div>
+  <div id="hud">
+    <div class="brand">WINTER <b>ZHIGULI</b><small>OFF-ROAD SIMULATOR</small></div>
+    <div class="speed"><span id="speed">0</span><small>КМ/Ч</small></div>
+    <div class="gear" id="gear">N</div>
+    <div class="help">WASD · управление　 SPACE · ручник　 C · камера　 R · сброс</div>
+  </div>
+  <div id="crosshair"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
