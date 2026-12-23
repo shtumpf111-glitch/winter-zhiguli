@@ -79,11 +79,11 @@ for(let z=-290;z<300;z+=8){
  }
 }
 
-const car = new CANNON.Body({mass:1150,position:new CANNON.Vec3(0,1.35,0),material:tireMat,linearDamping:.04,angularDamping:.45});
+const car = new CANNON.Body({mass:1150,position:new CANNON.Vec3(0,1.35,0),material:tireMat,linearDamping:.015,angularDamping:.35});
 car.addShape(new CANNON.Box(new CANNON.Vec3(.88,.42,1.95)),new CANNON.Vec3(0,.15,0));
 world.addBody(car);
 const vehicle = new CANNON.RaycastVehicle({chassisBody:car, indexRightAxis:0,indexUpAxis:1,indexForwardAxis:2});
-const wheelOptions={radius:.36,directionLocal:new CANNON.Vec3(0,-1,0),suspensionStiffness:32,suspensionRestLength:0.34,frictionSlip:2.4,dampingRelaxation:2.3,dampingCompression:4.4,maxSuspensionForce:100000,rollInfluence:.08, axleLocal:new CANNON.Vec3(-1,0,0), chassisConnectionPointLocal:new CANNON.Vec3(), maxSuspensionTravel:0.28};
+const wheelOptions={radius:.36,directionLocal:new CANNON.Vec3(0,-1,0),suspensionStiffness:32,suspensionRestLength:0.34,frictionSlip:4.2,dampingRelaxation:2.3,dampingCompression:4.4,maxSuspensionForce:100000,rollInfluence:.08, axleLocal:new CANNON.Vec3(-1,0,0), chassisConnectionPointLocal:new CANNON.Vec3(), maxSuspensionTravel:0.28};
 for(const p of [[-.83,.05,1.28],[.83,.05,1.28],[-.83,.05,-1.28],[.83,.05,-1.28]]){
  const o={...wheelOptions,chassisConnectionPointLocal:new CANNON.Vec3(...p)};
  vehicle.addWheel(o);
@@ -136,7 +136,7 @@ function animate(now){
  const forward=(keys.KeyW||keys.ArrowUp)?1:(keys.KeyS||keys.ArrowDown)?-1:0;
  const steer=(keys.KeyA||keys.ArrowLeft)?1:(keys.KeyD||keys.ArrowRight)?-1:0;
  const speed=car.velocity.length();
- const engine=forward>=0?-forward*2600: -forward*1500;
+ const engine=forward>0?5200:forward<0?-3800:0;
  vehicle.applyEngineForce(engine,2);vehicle.applyEngineForce(engine,3);
  const steering=steer*.42*(1-Math.min(speed/35,.65));
  vehicle.setSteeringValue(steering,0);vehicle.setSteeringValue(steering,1);
