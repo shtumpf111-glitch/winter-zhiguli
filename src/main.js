@@ -126,7 +126,7 @@ for(let i=0;i<4;i++){
 const keys={};
 addEventListener("keydown",e=>{keys[e.code]=true;if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();if(e.code==="KeyC")cameraMode=(cameraMode+1)%3;if(e.code==="KeyR")resetCar();});
 addEventListener("keyup",e=>keys[e.code]=false);
-let cameraMode=0;
+let cameraMode=1;
 function resetCar(){car.position.set(0,1.35,0);car.quaternion.set(0,0,0,1);car.velocity.set(0,0,0);car.angularVelocity.set(0,0,0);}
 let last=performance.now(),acc=0;
 const clock=new THREE.Clock();
@@ -136,7 +136,7 @@ function animate(now){
  const forward=(keys.KeyW||keys.ArrowUp)?1:(keys.KeyS||keys.ArrowDown)?-1:0;
  const steer=(keys.KeyA||keys.ArrowLeft)?1:(keys.KeyD||keys.ArrowRight)?-1:0;
  const speed=car.velocity.length();
- const engine=forward>0?5200:forward<0?-3800:0;
+ const engine=forward>0?-5200:forward<0?3800:0;
  vehicle.applyEngineForce(engine,2);vehicle.applyEngineForce(engine,3);
  const steering=steer*.42*(1-Math.min(speed/35,.65));
  vehicle.setSteeringValue(steering,0);vehicle.setSteeringValue(steering,1);
@@ -153,10 +153,10 @@ function animate(now){
  const carForward=new THREE.Vector3(0,0,1).applyQuaternion(carVisual.quaternion);
  let desired;
  if(cameraMode===0) desired=carVisual.position.clone().add(new THREE.Vector3(0,3.2,0)).addScaledVector(carForward,-7.5);
- else if(cameraMode===1) desired=carVisual.position.clone().add(new THREE.Vector3(0,1.8,0)).addScaledVector(carForward,1.2);
+ else if(cameraMode===1) desired=carVisual.localToWorld(new THREE.Vector3(-.45,1.38,.28));
  else desired=carVisual.position.clone().add(new THREE.Vector3(0,10,0)).addScaledVector(carForward,-2);
  camera.position.lerp(desired,.09);
- const look=carVisual.position.clone().add(new THREE.Vector3(0,cameraMode===1?1.6:1,0)).addScaledVector(carForward,cameraMode===1?12:3);
+ const look=cameraMode===1?carVisual.localToWorld(new THREE.Vector3(-.45,1.38,18)):carVisual.position.clone().add(new THREE.Vector3(0,1,0)).addScaledVector(carForward,3);
  camera.lookAt(look);
  const kmh=Math.round(car.velocity.length()*3.6);
  speedText.textContent=kmh;
